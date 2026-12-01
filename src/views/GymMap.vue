@@ -8,6 +8,7 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { loadGyms } from '../services/gyms'
+import NotificationLink from '../components/NotificationLink.vue'
 
 setWorkerUrl(workerUrl)
 
@@ -145,6 +146,8 @@ async function logout() {
       <nav class="board-nav" aria-label="주요 메뉴">
         <RouterLink :to="{ name: 'home' }">라운지</RouterLink>
         <RouterLink to="/gyms" class="active">암장 지도</RouterLink>
+        <RouterLink to="/reservations">내 예약</RouterLink>
+        <NotificationLink />
         <RouterLink to="/account">내 계정</RouterLink>
         <button type="button" @click="logout">로그아웃</button>
       </nav>

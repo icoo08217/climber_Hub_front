@@ -4,9 +4,19 @@ import { reactive, ref } from 'vue'
 import { useAuthStore } from '../stores/auth'
 import AuthLayout from '../components/AuthLayout.vue'
 import PasswordVisibilityIcon from '../components/PasswordVisibilityIcon.vue'
+import AddressSearchFields from '../components/AddressSearchFields.vue'
 
 const auth = useAuthStore()
-const form = reactive({ loginId: '', password: '', email: '', name: '' })
+const form = reactive({
+  loginId: '',
+  password: '',
+  email: '',
+  name: '',
+  phone: '',
+  postalCode: '',
+  roadAddress: '',
+  detailAddress: '',
+})
 const showPassword = ref(false)
 const pending = ref(false)
 const errorMessage = ref('')
@@ -26,6 +36,10 @@ async function signup() {
       loginId: form.loginId.trim(),
       name: form.name.trim(),
       email: form.email.trim(),
+      phone: form.phone.trim() || null,
+      postalCode: form.postalCode || null,
+      roadAddress: form.roadAddress || null,
+      detailAddress: form.detailAddress.trim() || null,
     })
     success.value = true
     form.password = ''
@@ -97,6 +111,26 @@ async function signup() {
               required
             />
           </div>
+          <div class="hub-field">
+            <label for="signup-phone">휴대전화 번호 <small>(선택)</small></label>
+            <input
+              id="signup-phone"
+              v-model.trim="form.phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="13"
+              placeholder="010-1234-5678"
+              pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}"
+            />
+          </div>
+          <AddressSearchFields
+            id-prefix="signup"
+            v-model:postal-code="form.postalCode"
+            v-model:road-address="form.roadAddress"
+            v-model:detail-address="form.detailAddress"
+            :disabled="pending"
+          />
           <div class="hub-field">
             <label for="signup-password">비밀번호</label>
             <div class="password-wrap">

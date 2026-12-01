@@ -8,6 +8,10 @@ import AccountView from '../views/Account.vue'
 const GymMapView = () => import('../views/GymMap.vue')
 const GymDetailView = () => import('../views/GymDetail.vue')
 const AdminGymOwnersView = () => import('../views/AdminGymOwners.vue')
+const AdminGymReviewsView = () => import('../views/AdminGymReviews.vue')
+const OwnerDashboardView = () => import('../views/OwnerDashboard.vue')
+const MyReservationsView = () => import('../views/MyReservations.vue')
+const NotificationsView = () => import('../views/Notifications.vue')
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -15,6 +19,18 @@ const router = createRouter({
     { path: '/', name: 'home', component: HomeView, meta: { requiresAuth: true } },
     { path: '/account', name: 'account', component: AccountView, meta: { requiresAuth: true } },
     { path: '/gyms', name: 'gyms', component: GymMapView, meta: { requiresAuth: true } },
+    {
+      path: '/reservations',
+      name: 'my-reservations',
+      component: MyReservationsView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/notifications',
+      name: 'notifications',
+      component: NotificationsView,
+      meta: { requiresAuth: true },
+    },
     {
       path: '/gyms/:gymId',
       name: 'gym-detail',
@@ -27,9 +43,21 @@ const router = createRouter({
       redirect: '/account',
     },
     {
+      path: '/owner',
+      name: 'owner-dashboard',
+      component: OwnerDashboardView,
+      meta: { requiresAuth: true, requiresOwner: true },
+    },
+    {
       path: '/admin/gym-owners',
       name: 'admin-gym-owners',
       component: AdminGymOwnersView,
+      meta: { requiresAuth: true, requiresAdmin: true },
+    },
+    {
+      path: '/admin/gym-reviews',
+      name: 'admin-gym-reviews',
+      component: AdminGymReviewsView,
       meta: { requiresAuth: true, requiresAdmin: true },
     },
     { path: '/login', name: 'login', component: LoginView },
@@ -51,6 +79,7 @@ router.beforeEach(async (to) => {
   }
   if (to.meta.requiresAuth && !auth.member) return '/login'
   if (to.meta.requiresAdmin && auth.member?.role !== 'ADMIN') return '/account'
+  if (to.meta.requiresOwner && !auth.member?.gymOwner) return '/account'
   if (['login', 'signup'].includes(to.name) && auth.member) return '/'
 })
 

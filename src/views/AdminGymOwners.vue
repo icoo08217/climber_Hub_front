@@ -147,7 +147,10 @@ async function removeManager(manager) {
         <h1>암장 관리인 지정</h1>
         <p>암장을 선택한 뒤 회원을 검색해 관리인을 지정·수정·삭제할 수 있습니다.</p>
       </div>
-      <RouterLink to="/account">내 계정으로 돌아가기</RouterLink>
+      <nav>
+        <RouterLink to="/admin/gym-reviews">암장 정보 검수</RouterLink>
+        <RouterLink to="/account">내 계정으로 돌아가기</RouterLink>
+      </nav>
     </header>
 
     <p v-if="errorMessage" class="admin-owner-notice error" role="alert">{{ errorMessage }}</p>

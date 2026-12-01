@@ -6,6 +6,7 @@ import { useAuthStore } from '../stores/auth'
 import AuthLayout from '../components/AuthLayout.vue'
 import KakaoButton from '../components/KakaoButton.vue'
 import PasswordVisibilityIcon from '../components/PasswordVisibilityIcon.vue'
+import AddressSearchFields from '../components/AddressSearchFields.vue'
 import { loadSocialProviders, linkKakao, socialErrorMessage } from '../services/social'
 
 const auth = useAuthStore()
@@ -13,6 +14,10 @@ const router = useRouter()
 const route = useRoute()
 const name = ref(auth.member?.name ?? '')
 const email = ref(auth.member?.email ?? '')
+const phone = ref(auth.member?.phone ?? '')
+const postalCode = ref(auth.member?.postalCode ?? '')
+const roadAddress = ref(auth.member?.roadAddress ?? '')
+const detailAddress = ref(auth.member?.detailAddress ?? '')
 const currentPassword = ref('')
 const newPassword = ref('')
 const confirmPassword = ref('')
@@ -120,9 +125,20 @@ async function saveProfile() {
   profilePending.value = true
   clearNotices()
   try {
-    await auth.updateProfile({ name: name.value, email: email.value || null })
+    await auth.updateProfile({
+      name: name.value,
+      email: email.value || null,
+      phone: phone.value || null,
+      postalCode: postalCode.value || null,
+      roadAddress: roadAddress.value || null,
+      detailAddress: detailAddress.value || null,
+    })
     name.value = auth.member?.name ?? ''
     email.value = auth.member?.email ?? ''
+    phone.value = auth.member?.phone ?? ''
+    postalCode.value = auth.member?.postalCode ?? ''
+    roadAddress.value = auth.member?.roadAddress ?? ''
+    detailAddress.value = auth.member?.detailAddress ?? ''
     message.value = '기본 정보를 수정했어요.'
   } catch (error) {
     errorMessage.value = apiMessage(error, '개인정보를 수정하지 못했어요.')
@@ -294,6 +310,26 @@ async function logout() {
                 placeholder="climber@example.com"
               />
             </div>
+            <div class="hub-field">
+              <label for="account-phone">휴대전화 번호 <small>(선택)</small></label>
+              <input
+                id="account-phone"
+                v-model.trim="phone"
+                type="tel"
+                inputmode="tel"
+                maxlength="13"
+                autocomplete="tel"
+                placeholder="010-1234-5678"
+                pattern="01[016789]-?[0-9]{3,4}-?[0-9]{4}"
+              />
+            </div>
+            <AddressSearchFields
+              id-prefix="account"
+              v-model:postal-code="postalCode"
+              v-model:road-address="roadAddress"
+              v-model:detail-address="detailAddress"
+              :disabled="profilePending"
+            />
           </fieldset>
           <button class="hub-submit" :disabled="profilePending">
             {{ profilePending ? '저장 중…' : '기본 정보 저장' }}
@@ -412,11 +448,28 @@ async function logout() {
     </div>
 
     <RouterLink
+      v-if="auth.member?.gymOwner"
+      class="hub-secondary-link account-owner-link"
+      to="/owner"
+    >
+      관리인 대시보드 <span aria-hidden="true">→</span>
+    </RouterLink>
+    <RouterLink class="hub-secondary-link account-owner-link" to="/notifications">
+      알림 센터 <span aria-hidden="true">→</span>
+    </RouterLink>
+    <RouterLink
       v-if="auth.member?.role === 'ADMIN'"
       class="hub-secondary-link account-admin-link"
       to="/admin/gym-owners"
     >
       암장 관리인 지정 <span aria-hidden="true">→</span>
+    </RouterLink>
+    <RouterLink
+      v-if="auth.member?.role === 'ADMIN'"
+      class="hub-secondary-link account-admin-link"
+      to="/admin/gym-reviews"
+    >
+      암장 정보 검수 <span aria-hidden="true">→</span>
     </RouterLink>
     <button class="hub-submit hub-logout" :disabled="pending || linking" @click="logout">
       {{ pending ? '로그아웃 중…' : '로그아웃' }} <span class="arrow" aria-hidden="true">↗</span>

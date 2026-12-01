@@ -8,6 +8,8 @@ import 'maplibre-gl/dist/maplibre-gl.css'
 import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { loadGym as loadGymDetail } from '../services/gyms'
+import api from '../services/api'
+import NotificationLink from '../components/NotificationLink.vue'
 
 setWorkerUrl(workerUrl)
 
@@ -20,6 +22,12 @@ const gym = ref(null)
 const loading = ref(true)
 const errorMessage = ref('')
 const mapElement = ref(null)
+const reservationDate = ref(toDateKey(new Date()))
+const availability = ref([])
+const availabilityLoading = ref(false)
+const reservationError = ref('')
+const reservationMessage = ref('')
+const pendingTimeslotId = ref(null)
 let map
 let marker
 
@@ -40,12 +48,62 @@ async function loadGym(gymId) {
     }
     gym.value = foundGym
     loading.value = false
+    await loadAvailability()
     await nextTick()
     initializeMap(foundGym)
   } catch {
     errorMessage.value = '암장 정보를 불러오지 못했어요. 잠시 후 다시 시도해주세요.'
   } finally {
     loading.value = false
+  }
+}
+
+function toDateKey(date) {
+  const year = date.getFullYear()
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
+}
+
+function formatTime(value) {
+  return value?.slice(0, 5) ?? ''
+}
+
+async function loadAvailability() {
+  if (!gym.value) return
+  availabilityLoading.value = true
+  reservationError.value = ''
+  reservationMessage.value = ''
+  try {
+    const { data } = await api.get(`/gyms/${gym.value.gymId}/availability`, {
+      params: { date: reservationDate.value },
+    })
+    availability.value = data
+  } catch {
+    availability.value = []
+    reservationError.value = '예약 시간대를 불러오지 못했어요.'
+  } finally {
+    availabilityLoading.value = false
+  }
+}
+
+async function reserve(slot) {
+  pendingTimeslotId.value = slot.timeslotId
+  reservationError.value = ''
+  reservationMessage.value = ''
+  try {
+    await api.post('/reservations', { timeslotId: slot.timeslotId })
+    reservationMessage.value = '예약이 완료되었어요. 내 예약에서 확인할 수 있어요.'
+    await loadAvailability()
+    reservationMessage.value = '예약이 완료되었어요. 내 예약에서 확인할 수 있어요.'
+  } catch (error) {
+    reservationError.value =
+      error.response?.data?.message ??
+      (error.response?.status === 409
+        ? '이미 예약했거나 정원이 마감되었어요.'
+        : '예약하지 못했어요.')
+  } finally {
+    pendingTimeslotId.value = null
   }
 }
 
@@ -92,6 +150,8 @@ async function logout() {
       <nav class="board-nav" aria-label="주요 메뉴">
         <RouterLink :to="{ name: 'home' }">라운지</RouterLink>
         <RouterLink :to="{ name: 'gyms' }" class="active">암장 지도</RouterLink>
+        <RouterLink :to="{ name: 'my-reservations' }">내 예약</RouterLink>
+        <NotificationLink />
         <RouterLink :to="{ name: 'account' }">내 계정</RouterLink>
         <button type="button" @click="logout">로그아웃</button>
       </nav>
@@ -189,13 +249,59 @@ async function logout() {
         </article>
 
         <article class="gym-profile-reservation">
-          <span class="gym-profile-label">NEXT FEATURE</span>
-          <h2>이 암장의 예약 기능을 준비하고 있어요.</h2>
-          <p>
-            내부 암장 DB 연결을 완료했어요. 다음 단계에서 날짜와 시간대를 선택하는 예약 기능을
-            연결할 수 있어요.
+          <div class="reservation-heading">
+            <div>
+              <span class="gym-profile-label">BOOK A SESSION</span>
+              <h2>방문할 날짜와 시간대를 선택하세요.</h2>
+              <p>관리인이 열어둔 시간대만 표시되며 남은 정원을 실시간으로 확인해요.</p>
+            </div>
+            <label class="reservation-date">
+              <span>예약 날짜</span>
+              <input
+                v-model="reservationDate"
+                type="date"
+                :min="toDateKey(new Date())"
+                @change="loadAvailability"
+              />
+            </label>
+          </div>
+          <p v-if="reservationMessage" class="reservation-feedback success" role="status">
+            {{ reservationMessage }}
           </p>
-          <button type="button" disabled>예약 기능 준비 중</button>
+          <p v-if="reservationError" class="reservation-feedback error" role="alert">
+            {{ reservationError }}
+          </p>
+          <p v-if="availabilityLoading" class="reservation-empty">시간대를 확인하고 있어요…</p>
+          <p v-else-if="availability.length === 0" class="reservation-empty">
+            선택한 날짜에는 예약 가능한 시간대가 없어요.
+          </p>
+          <div v-else class="reservation-slot-list">
+            <article v-for="slot in availability" :key="slot.timeslotId" class="reservation-slot">
+              <div>
+                <strong>{{ formatTime(slot.startTime) }} — {{ formatTime(slot.endTime) }}</strong>
+                <span>남은 자리 {{ slot.remainingCapacity }} / {{ slot.capacity }}</span>
+              </div>
+              <button
+                type="button"
+                :disabled="
+                  slot.alreadyReserved ||
+                  slot.remainingCapacity === 0 ||
+                  pendingTimeslotId === slot.timeslotId
+                "
+                @click="reserve(slot)"
+              >
+                {{
+                  slot.alreadyReserved
+                    ? '예약 완료'
+                    : slot.remainingCapacity === 0
+                      ? '마감'
+                      : pendingTimeslotId === slot.timeslotId
+                        ? '예약 중…'
+                        : '예약하기'
+                }}
+              </button>
+            </article>
+          </div>
         </article>
       </section>
 

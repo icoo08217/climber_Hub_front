@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 import { createPost, deletePost, loadPosts } from '../services/posts'
 import PostComments from '../components/PostComments.vue'
+import NotificationLink from '../components/NotificationLink.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -169,6 +170,9 @@ function formatDate(value) {
       <nav class="board-nav" aria-label="주요 메뉴">
         <RouterLink to="/" class="active">라운지</RouterLink>
         <RouterLink to="/gyms">암장 지도</RouterLink>
+        <RouterLink to="/reservations">내 예약</RouterLink>
+        <NotificationLink />
+        <RouterLink v-if="auth.member?.gymOwner" to="/owner">관리인 대시보드</RouterLink>
         <RouterLink to="/account">내 계정</RouterLink>
         <button type="button" @click="logout">로그아웃</button>
       </nav>

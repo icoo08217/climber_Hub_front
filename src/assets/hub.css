@@ -313,6 +313,33 @@ button {
   border-color: #7b9b5d;
   box-shadow: 0 0 0 3px #b5cc8e30;
 }
+.address-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.address-search-row button {
+  min-width: 92px;
+  padding: 0 13px;
+  border: 1px solid #8ba37d;
+  border-radius: 9px;
+  color: #315b3e;
+  font-size: 11px;
+  font-weight: 750;
+  background: #eff5e8;
+}
+.address-search-row button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hub-field input[readonly] {
+  color: #4f6255;
+  background: #f5f7f2;
+  cursor: default;
+}
+.address-search-error {
+  color: #a13e35 !important;
+}
 .hub-field input:disabled {
   opacity: 0.6;
   background: #ecefe8;
@@ -2034,13 +2061,199 @@ button {
   font-size: 10px;
   line-height: 1.7;
 }
+.reservation-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.reservation-date {
+  min-width: 180px;
+  display: grid;
+  gap: 7px;
+  color: #b9c8bf;
+  font-size: 9px;
+}
+.reservation-date input {
+  padding: 10px 12px;
+  border: 1px solid #ffffff26;
+  border-radius: 9px;
+  color: #f5f8f1;
+  color-scheme: dark;
+  background: #ffffff0d;
+}
+.reservation-slot-list {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.reservation-slot {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #ffffff1c;
+  border-radius: 12px;
+  background: #ffffff0a;
+}
+.reservation-slot > div {
+  display: grid;
+  gap: 4px;
+}
+.reservation-slot strong {
+  font-size: 12px;
+}
+.reservation-slot span {
+  color: #b9c8bf;
+  font-size: 8px;
+}
+.gym-profile-reservation .reservation-slot button {
+  margin: 0;
+  color: #263f34;
+  background: var(--lime);
+}
+.gym-profile-reservation .reservation-slot button:disabled {
+  color: #95a59c;
+  background: #ffffff0b;
+}
 .gym-profile-reservation button {
-  margin-top: 19px;
   padding: 10px 15px;
   border: 1px solid #ffffff1f;
   border-radius: 9px;
   color: #95a59c;
   background: #ffffff0b;
+  font-size: 9px;
+}
+.reservation-feedback,
+.reservation-empty {
+  margin-top: 18px !important;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #ffffff0b;
+}
+.reservation-feedback.success {
+  color: #d5f58b;
+}
+.reservation-feedback.error {
+  color: #ffd4ce;
+}
+
+.reservation-page {
+  min-height: 100vh;
+}
+.reservation-page-hero,
+.reservation-group,
+.reservation-page > .owner-notice {
+  width: min(1180px, 100%);
+  margin-inline: auto;
+}
+.reservation-page-hero {
+  padding: 50px 0 26px;
+}
+.reservation-page-hero p {
+  margin: 0;
+  color: #8a978f;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+}
+.reservation-page-hero h1 {
+  margin: 8px 0;
+  color: var(--forest);
+  font-size: 34px;
+}
+.reservation-page-hero span {
+  color: #718078;
+  font-size: 11px;
+}
+.reservation-group {
+  margin-top: 18px;
+  padding: 25px;
+  border: 1px solid #dce2d7;
+  border-radius: 18px;
+  background: #fff;
+}
+.reservation-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reservation-group-title h2 {
+  margin: 0;
+  color: var(--forest);
+  font-size: 18px;
+}
+.reservation-group-title span {
+  color: #7c8a82;
+  font-size: 10px;
+}
+.reservation-page-state {
+  padding: 30px 0;
+  color: #829087;
+  font-size: 11px;
+  text-align: center;
+}
+.my-reservation-list {
+  margin-top: 17px;
+  display: grid;
+  gap: 10px;
+}
+.my-reservation-list article {
+  padding: 15px;
+  display: grid;
+  grid-template-columns: minmax(170px, 0.7fr) minmax(220px, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  border: 1px solid #e1e7dd;
+  border-radius: 12px;
+}
+.my-reservation-date,
+.my-reservation-gym {
+  display: grid;
+  gap: 5px;
+}
+.my-reservation-list strong {
+  color: #314b3f;
+  font-size: 11px;
+}
+.my-reservation-list span {
+  color: #829087;
+  font-size: 9px;
+}
+.reservation-status {
+  padding: 6px 9px;
+  border-radius: 999px;
+  background: #edf0eb;
+}
+.reservation-status.ready {
+  color: #37513f;
+  background: #fff0b8;
+}
+.reservation-status.approved {
+  color: #37513f;
+  background: #dff195;
+}
+.reservation-status.rejected {
+  color: #8b3028;
+  background: #ffe1dc;
+}
+.my-reservation-result {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+}
+.my-reservation-result small {
+  max-width: 220px;
+  color: #7a665f;
+  font-size: 9px;
+}
+.my-reservation-list button {
+  padding: 8px 11px;
+  border: 1px solid #d8ded4;
+  border-radius: 8px;
+  color: #6d4640;
+  background: #fff;
   font-size: 9px;
 }
 .gym-data-note {
@@ -2100,6 +2313,11 @@ button {
   border-radius: 999px;
   color: #fff;
   text-decoration: none;
+}
+.admin-owner-header nav {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .admin-owner-layout {
@@ -2314,6 +2532,9 @@ button {
   .admin-owner-header {
     display: grid;
   }
+  .admin-owner-header nav {
+    flex-wrap: wrap;
+  }
 
   .admin-current-owners li {
     grid-template-columns: auto 1fr;
@@ -2337,6 +2558,547 @@ button {
   }
   .story-copy {
     margin-top: 100px;
+  }
+}
+
+.owner-dashboard-page {
+  min-height: 100svh;
+  padding: 32px clamp(18px, 4vw, 64px) 64px;
+  color: #173424;
+  background: radial-gradient(circle at 92% 8%, #dcebb8 0, transparent 23%), #f4f6ef;
+}
+.owner-dashboard-header,
+.owner-gym-summary,
+.owner-dashboard-grid,
+.owner-reservation-management,
+.owner-notice,
+.owner-empty-state {
+  width: min(1240px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+.owner-dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.owner-dashboard-header > div > span,
+.owner-calendar-heading span,
+.owner-schedule-heading span {
+  color: #688356;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+.owner-dashboard-header h1 {
+  margin: 7px 0 8px;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -2px;
+}
+.owner-dashboard-header p {
+  margin: 0;
+  color: #65736a;
+}
+.owner-dashboard-header nav {
+  display: flex;
+  gap: 8px;
+}
+.owner-dashboard-header nav a,
+.owner-empty-state a {
+  padding: 10px 14px;
+  border: 1px solid #cbd7c6;
+  border-radius: 10px;
+  color: #315b3e;
+  background: #fff;
+  text-decoration: none;
+}
+.owner-gym-summary,
+.owner-calendar-card,
+.owner-schedule-card,
+.owner-empty-state {
+  border: 1px solid #d8e1d3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(29, 66, 43, 0.07);
+}
+.owner-gym-summary {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.36fr) minmax(0, 1fr);
+  gap: 24px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+.owner-gym-summary label,
+.owner-slot-form label {
+  display: grid;
+  gap: 7px;
+  color: #496052;
+  font-size: 11px;
+  font-weight: 750;
+}
+.owner-gym-summary select,
+.owner-slot-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd7c6;
+  border-radius: 10px;
+  color: #173424;
+  background: #fff;
+}
+.owner-gym-summary dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 22px;
+  margin: 0;
+}
+.owner-gym-summary dl > div {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 10px;
+}
+.owner-gym-summary dt {
+  color: #84907f;
+  font-size: 11px;
+}
+.owner-gym-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 650;
+}
+.owner-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 0.65fr);
+  gap: 18px;
+  align-items: start;
+}
+.owner-calendar-card,
+.owner-schedule-card {
+  padding: 22px;
+}
+.owner-calendar-heading,
+.owner-schedule-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.owner-calendar-heading h2,
+.owner-schedule-heading h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+.owner-month-controls,
+.owner-slot-actions {
+  display: flex;
+  gap: 6px;
+}
+.owner-month-controls button,
+.owner-slot-actions button,
+.owner-cancel-edit {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #ccd8c8;
+  border-radius: 9px;
+  color: #315b3e;
+  background: #fff;
+}
+.owner-weekdays,
+.owner-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.owner-weekdays span {
+  padding: 8px;
+  color: #77847a;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: center;
+}
+.owner-weekdays span:first-child,
+.owner-calendar-grid button:nth-child(7n + 1) > span {
+  color: #b04c43;
+}
+.owner-weekdays span:last-child,
+.owner-calendar-grid button:nth-child(7n) > span {
+  color: #426ca1;
+}
+.owner-calendar-grid {
+  overflow: hidden;
+  border-top: 1px solid #e0e7dc;
+  border-left: 1px solid #e0e7dc;
+  border-radius: 12px;
+}
+.owner-calendar-grid button {
+  display: flex;
+  min-height: 92px;
+  padding: 9px;
+  border: 0;
+  border-right: 1px solid #e0e7dc;
+  border-bottom: 1px solid #e0e7dc;
+  color: #294536;
+  background: #fff;
+  text-align: left;
+  flex-direction: column;
+  gap: 4px;
+}
+.owner-calendar-grid button:hover {
+  background: #f4f9ed;
+}
+.owner-calendar-grid button.outside {
+  color: #abb3aa;
+  background: #fafbf8;
+}
+.owner-calendar-grid button.today > span {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  background: #2d6842;
+}
+.owner-calendar-grid button.selected {
+  box-shadow: inset 0 0 0 2px #79a85a;
+  background: #eff8e7;
+}
+.owner-calendar-grid small {
+  width: 100%;
+  padding: 3px 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.owner-calendar-grid small.active {
+  color: #29613c;
+  background: #dff1d7;
+}
+.owner-calendar-grid small.paused {
+  color: #777d78;
+  background: #ecefec;
+}
+.owner-calendar-guide {
+  margin: 15px 0 0;
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.owner-schedule-panel {
+  display: grid;
+  gap: 18px;
+}
+.owner-slot-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.owner-slot-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: #f5f8f2;
+}
+.owner-slot-list li > div:first-child {
+  display: grid;
+}
+.owner-slot-list small,
+.owner-slot-empty {
+  color: #78837c;
+  font-size: 10px;
+}
+.owner-status-pill {
+  display: inline-flex;
+  width: max-content;
+  padding: 5px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.owner-status-pill.open {
+  color: #28603c;
+  background: #dff1d7;
+}
+.owner-status-pill.closed {
+  color: #737a75;
+  background: #e8ece8;
+}
+.owner-slot-actions {
+  grid-column: 1 / -1;
+}
+.owner-slot-actions button {
+  flex: 1;
+}
+.owner-slot-actions button.delete {
+  border-color: #dfb5b0;
+  color: #8b3028;
+}
+.owner-time-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.owner-slot-form {
+  display: grid;
+  gap: 13px;
+}
+.owner-active-toggle {
+  display: flex !important;
+  align-items: center;
+  grid-template-columns: none;
+}
+.owner-active-toggle input {
+  width: 18px;
+  min-height: 18px;
+  margin: 0;
+}
+.owner-save-slot {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 800;
+  background: #2d6842;
+}
+.owner-save-slot:disabled,
+.owner-slot-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.owner-notice,
+.owner-empty-state {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+}
+.owner-notice.error {
+  color: #8b3028;
+  background: #fff0ed;
+}
+.owner-notice.success {
+  color: #205d38;
+  background: #eaf8e7;
+}
+.owner-empty-state {
+  display: grid;
+  gap: 10px;
+  place-items: start;
+}
+.owner-empty-state p {
+  margin: 0;
+  color: #718078;
+}
+.owner-reservation-management {
+  margin-top: 18px;
+  padding: 24px;
+  border: 1px solid #d8e1d3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(29, 66, 43, 0.07);
+}
+.owner-reservation-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.owner-reservation-heading > div > span {
+  color: #688356;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+.owner-reservation-heading h2 {
+  margin: 5px 0;
+  font-size: 22px;
+}
+.owner-reservation-heading p {
+  margin: 0;
+  color: #718078;
+  font-size: 11px;
+}
+.owner-reservation-heading label {
+  display: grid;
+  min-width: 170px;
+  gap: 6px;
+  color: #496052;
+  font-size: 10px;
+  font-weight: 750;
+}
+.owner-reservation-heading select {
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #cbd7c6;
+  border-radius: 9px;
+  color: #173424;
+  background: #fff;
+}
+.owner-reservation-list {
+  display: grid;
+  gap: 10px;
+}
+.owner-reservation-item {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.7fr) minmax(180px, 1fr) minmax(120px, 0.7fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #e1e8dd;
+  border-radius: 13px;
+  background: #fbfcf9;
+}
+.owner-reservation-time,
+.owner-reservation-member,
+.owner-reservation-decision {
+  display: grid;
+  gap: 4px;
+}
+.owner-reservation-item strong {
+  font-size: 12px;
+}
+.owner-reservation-item span {
+  color: #5f7065;
+  font-size: 10px;
+}
+.owner-reservation-item small {
+  color: #849087;
+  font-size: 9px;
+}
+.owner-reservation-status {
+  width: max-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.owner-reservation-status.ready {
+  color: #755c19;
+  background: #fff0b8;
+}
+.owner-reservation-status.approved {
+  color: #28603c;
+  background: #dff1d7;
+}
+.owner-reservation-status.rejected {
+  color: #8b3028;
+  background: #ffe1dc;
+}
+.owner-reservation-status.cancel,
+.owner-reservation-status.done {
+  color: #68736b;
+  background: #e8ece8;
+}
+.owner-reservation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.owner-reservation-actions button,
+.owner-reservation-reason button {
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid #b9cdb4;
+  border-radius: 8px;
+  color: #275f3a;
+  background: #fff;
+}
+.owner-reservation-actions button.reject {
+  border-color: #e0b36d;
+  color: #815c18;
+}
+.owner-reservation-actions button.cancel {
+  border-color: #dfb5b0;
+  color: #8b3028;
+}
+.owner-reservation-reason {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding-top: 13px;
+  border-top: 1px solid #e1e8dd;
+}
+.owner-reservation-reason label {
+  display: grid;
+  gap: 6px;
+  color: #496052;
+  font-size: 10px;
+  font-weight: 750;
+}
+.owner-reservation-reason textarea {
+  min-height: 70px;
+  padding: 10px;
+  resize: vertical;
+  border: 1px solid #cbd7c6;
+  border-radius: 9px;
+  color: #173424;
+  background: #fff;
+}
+.owner-reservation-reason > div {
+  display: flex;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .owner-dashboard-grid,
+  .owner-gym-summary {
+    grid-template-columns: 1fr;
+  }
+  .owner-gym-summary dl {
+    grid-template-columns: 1fr;
+  }
+  .owner-reservation-item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .owner-reservation-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 620px) {
+  .owner-dashboard-page {
+    padding: 22px 12px 40px;
+  }
+  .owner-dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .owner-calendar-card,
+  .owner-schedule-card {
+    padding: 14px;
+  }
+  .owner-calendar-grid button {
+    min-height: 67px;
+    padding: 6px;
+  }
+  .owner-calendar-grid small {
+    padding: 2px;
+    font-size: 8px;
+  }
+  .owner-time-fields {
+    grid-template-columns: 1fr;
+  }
+  .owner-reservation-management {
+    padding: 14px;
+  }
+  .owner-reservation-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .owner-reservation-item,
+  .owner-reservation-reason {
+    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 1000px) {
@@ -2578,10 +3340,464 @@ button {
   .gym-profile-reservation {
     grid-column: auto;
   }
+  .reservation-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .reservation-date {
+    min-width: 0;
+  }
+  .my-reservation-list article {
+    grid-template-columns: 1fr;
+  }
+  .my-reservation-list button {
+    justify-self: start;
+  }
   .gym-data-note {
     text-align: left;
   }
 }
+.gym-review-page {
+  min-height: 100svh;
+  padding: 32px clamp(18px, 4vw, 64px) 64px;
+  color: #173424;
+  background: radial-gradient(circle at 90% 8%, #dcebb8 0, transparent 24%), #f4f6ef;
+}
+.gym-review-header,
+.gym-review-layout,
+.gym-review-page > .owner-notice,
+.gym-review-page > .owner-empty-state {
+  width: min(1240px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+.gym-review-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+.gym-review-header > div > span {
+  color: #688356;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+.gym-review-header h1 {
+  margin: 7px 0 8px;
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -2px;
+}
+.gym-review-header p {
+  margin: 0;
+  color: #65736a;
+}
+.gym-review-header nav {
+  display: flex;
+  gap: 8px;
+}
+.gym-review-header nav a {
+  padding: 10px 14px;
+  border: 1px solid #cbd7c6;
+  border-radius: 10px;
+  color: #315b3e;
+  background: #fff;
+  text-decoration: none;
+}
+.gym-review-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.34fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.gym-review-list-card,
+.gym-review-editor {
+  border: 1px solid #d8e1d3;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 38px rgba(29, 66, 43, 0.07);
+}
+.gym-review-list-card {
+  padding: 15px;
+}
+.gym-review-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.gym-review-counts button {
+  min-height: 42px;
+  border: 1px solid #d8e1d3;
+  border-radius: 9px;
+  color: #607067;
+  background: #f8faf5;
+  font-size: 10px;
+}
+.gym-review-counts button.active {
+  border-color: #6d965d;
+  color: #224f34;
+  background: #e7f2da;
+}
+.gym-review-counts strong {
+  margin-left: 4px;
+}
+.gym-review-search {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  color: #496052;
+  font-size: 10px;
+  font-weight: 750;
+}
+.gym-review-search input,
+.gym-review-form input,
+.gym-review-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd7c6;
+  border-radius: 9px;
+  color: #173424;
+  background: #fff;
+}
+.gym-review-list {
+  display: grid;
+  max-height: 650px;
+  gap: 7px;
+  overflow-y: auto;
+}
+.gym-review-list > button {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border: 1px solid #e1e8dd;
+  border-radius: 11px;
+  color: #294536;
+  background: #fbfcf9;
+  text-align: left;
+}
+.gym-review-list > button.selected {
+  border-color: #70a05d;
+  box-shadow: inset 0 0 0 1px #70a05d;
+  background: #f0f7e9;
+}
+.gym-review-list small {
+  overflow: hidden;
+  color: #849087;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gym-review-status {
+  width: max-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.gym-review-status.pending {
+  color: #755c19;
+  background: #fff0b8;
+}
+.gym-review-status.verified {
+  color: #28603c;
+  background: #dff1d7;
+}
+.gym-review-status.rejected {
+  color: #8b3028;
+  background: #ffe1dc;
+}
+.gym-review-editor {
+  padding: 24px;
+}
+.gym-review-editor-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e1e8dd;
+}
+.gym-review-editor-heading h2 {
+  margin: 8px 0 0;
+  font-size: 25px;
+}
+.gym-review-editor-heading dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.gym-review-editor-heading dl > div {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 9px;
+}
+.gym-review-editor-heading dt {
+  color: #849087;
+}
+.gym-review-editor-heading dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.gym-review-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.gym-review-form label {
+  display: grid;
+  gap: 7px;
+  color: #496052;
+  font-size: 10px;
+  font-weight: 750;
+}
+.gym-review-form label.wide,
+.gym-review-save {
+  grid-column: 1 / -1;
+}
+.gym-review-form textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+.gym-review-save {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: #2d6842;
+  font-weight: 800;
+}
+.gym-review-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 9px;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #e1e8dd;
+}
+.gym-review-actions > div {
+  display: grid;
+  gap: 4px;
+}
+.gym-review-actions span {
+  color: #849087;
+  font-size: 9px;
+}
+.gym-review-actions button {
+  min-height: 40px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-weight: 750;
+}
+.gym-review-actions button.reject {
+  border: 1px solid #dfb5b0;
+  color: #8b3028;
+  background: #fff;
+}
+.gym-review-actions button.verify {
+  border: 0;
+  color: #fff;
+  background: #2d6842;
+}
+.gym-review-actions button:disabled,
+.gym-review-save:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 850px) {
+  .gym-review-layout {
+    grid-template-columns: 1fr;
+  }
+  .gym-review-list {
+    max-height: 350px;
+  }
+}
+@media (max-width: 620px) {
+  .gym-review-page {
+    padding: 22px 12px 40px;
+  }
+  .gym-review-header,
+  .gym-review-editor-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .gym-review-form,
+  .gym-review-actions {
+    grid-template-columns: 1fr;
+  }
+  .gym-review-form label.wide,
+  .gym-review-save {
+    grid-column: auto;
+  }
+}
+
+.notification-nav-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+}
+.notification-nav-badge {
+  display: inline-grid;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  place-items: center;
+  border-radius: 999px;
+  color: #fff !important;
+  background: #cf5549;
+  font-size: 8px !important;
+  font-weight: 800;
+}
+.notifications-page {
+  min-height: 100vh;
+}
+.notifications-hero,
+.notifications-list,
+.notifications-state,
+.notifications-page > .owner-notice {
+  width: min(1040px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+.notifications-hero {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 50px 0 28px;
+}
+.notifications-hero p {
+  margin: 0;
+  color: #809087;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+.notifications-hero h1 {
+  margin: 8px 0;
+  color: var(--forest);
+  font-size: 34px;
+}
+.notifications-hero span {
+  color: #718078;
+  font-size: 11px;
+}
+.notifications-hero button {
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid #cbd7c6;
+  border-radius: 9px;
+  color: #315b3e;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 750;
+}
+.notifications-hero button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.notifications-state {
+  display: grid;
+  min-height: 220px;
+  gap: 8px;
+  place-items: center;
+  align-content: center;
+  border: 1px solid #dce2d7;
+  border-radius: 18px;
+  color: #7b8981;
+  background: #fff;
+  text-align: center;
+}
+.notifications-state p {
+  margin: 0;
+  font-size: 10px;
+}
+.notifications-list {
+  display: grid;
+  gap: 10px;
+}
+.notifications-list > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 17px;
+  border: 1px solid #dce2d7;
+  border-radius: 14px;
+  color: #314b3f;
+  background: #fff;
+  text-align: left;
+}
+.notifications-list > button.unread {
+  border-color: #b8ce9b;
+  background: #f6faef;
+  box-shadow: inset 4px 0 #87ad5d;
+}
+.notification-type {
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+}
+.notification-type.approved {
+  color: #28603c;
+  background: #dff1d7;
+}
+.notification-type.rejected {
+  color: #8b3028;
+  background: #ffe1dc;
+}
+.notification-type.cancelled {
+  color: #68736b;
+  background: #e8ece8;
+}
+.notification-copy {
+  display: grid;
+  gap: 5px;
+}
+.notification-copy strong {
+  font-size: 12px;
+}
+.notification-copy > span {
+  color: #68776e;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.notification-copy small {
+  color: #96a098;
+  font-size: 8px;
+}
+.notifications-list i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #cf5549;
+}
+.notification-open {
+  color: #557163;
+  font-size: 9px;
+  white-space: nowrap;
+}
+@media (max-width: 620px) {
+  .notifications-hero {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .notifications-list > button {
+    grid-template-columns: 1fr auto;
+  }
+  .notification-type,
+  .notification-copy {
+    grid-column: 1 / -1;
+  }
+  .notification-open {
+    grid-column: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
